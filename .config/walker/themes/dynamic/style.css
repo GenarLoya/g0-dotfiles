@@ -1,6 +1,6 @@
 /* Tema principal de Walker (basado en resources/themes/default/style.css de Walker).
    Paleta Aura (daltonmenezes/aura-theme) por defecto. Si existe colors.css (lo genera
-   ~/.config/scripts/theme.py en modo "según el fondo", no versionado) sus valores
+   `gpui-shell theme` en modo "según el fondo", no versionado) sus valores
    reemplazan a estos. */
 
 @define-color window_bg_color #15141b;

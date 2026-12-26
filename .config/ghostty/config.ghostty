@@ -50,7 +50,7 @@ custom-shader = shaders/lantern-cursor-linux.glsl
 # custom-shader = shaders/glitch.glsl
 custom-shader = shaders/scanlines.glsl
 
-# Colores según el fondo (los genera ~/.config/scripts/theme.py en modo auto;
+# Colores según el fondo (los genera `gpui-shell theme` en modo auto;
 # en modo aura el archivo no existe y se usan los colores de arriba)
 config-file = ?colors.ghostty
 

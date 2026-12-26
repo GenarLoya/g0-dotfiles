@@ -10,8 +10,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     -- Modo oscuro para apps GTK/libadwaita (Nautilus, Satty, etc.).
     hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
-    -- Elephant (backend de búsqueda/clipboard) + Walker como servicio (abre al instante).
+    -- Elephant: motor del launcher de gpui-shell (apps, clipboard, calculadora, menús).
     hl.exec_cmd("elephant")
-    hl.exec_cmd("walker --gapplication-service")
     hl.exec_cmd("sleep 2 && ~/.config/hypr/scripts/random-wallpaper.sh")
 end)

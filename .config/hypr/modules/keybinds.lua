@@ -29,8 +29,8 @@ hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd(programs.powermenu))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("~/.local/bin/gpui-shell panel wifi"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.local/bin/gpui-shell panel bluetooth"))
 
--- Fondos de pantalla (~/.config/elephant/menus/wallpaper.lua)
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("walker -m menus:wallpaper -t wallpaper"))
+-- Fondos de pantalla: selector de gpui-shell (~/.config/gpui-shell/src/walls.rs)
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.local/bin/gpui-shell walls"))
 
 -- Captura de una zona de la pantalla -> Satty (anotar, copiar, guardar)
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/scripts/screenshot-region.sh"))

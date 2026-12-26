@@ -15,11 +15,11 @@ text = "Theme: from wallpaper"
 subtext = "Bar, Hyprland, Walker and Ghostty colors from the wallpaper"
 icon = "󰸌"
 keywords = ["theme", "tema", "colors", "colores", "wallpaper", "auto"]
-value = "~/.config/scripts/theme.py set auto"
+value = "~/.local/bin/gpui-shell theme set auto"
 
 [[entries]]
 text = "Theme: Aura"
 subtext = "Fixed Aura palette"
 icon = "󰏘"
 keywords = ["theme", "tema", "colors", "colores", "aura"]
-value = "~/.config/scripts/theme.py set aura"
+value = "~/.local/bin/gpui-shell theme set aura"

@@ -1,7 +1,7 @@
 -- Appearance theme - CachyOS style
 -- Managed by dotfiles
 
--- Border colors: modules/colors.lua lo genera ~/.config/scripts/theme.py (Aura o
+-- Border colors: modules/colors.lua lo genera `gpui-shell theme` (Aura o
 -- según el fondo). El borde activo es el mismo acento que el workspace activo de la barra.
 -- Si aún no existe, Aura.
 -- dofile (no require) para releerlo en cada recarga de la config.

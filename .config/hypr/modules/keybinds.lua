@@ -22,6 +22,9 @@ hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(programs.launcher))
 -- Historial del clipboard (proveedor clipboard de Elephant)
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(programs.clipboard))
 
+-- Bloquear la sesión (gpui-shell lock: ext-session-lock + PAM)
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.local/bin/gpui-shell lock"))
+
 -- Power menu (~/.config/elephant/menus/power.toml)
 hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd(programs.powermenu))
 

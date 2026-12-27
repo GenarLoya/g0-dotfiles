@@ -7,6 +7,12 @@ action = "%VALUE%"
 fixed_order = true   # keep this order; the safe option (Suspend) is selected first
 
 [[entries]]
+text = "Block"
+icon = "󰌾"
+keywords = ["lock", "block", "bloquear"]
+value = "~/.local/bin/gpui-shell lock"
+
+[[entries]]
 text = "Suspend"
 icon = "󰒲"
 keywords = ["suspend", "sleep", "suspender"]
@@ -16,7 +22,7 @@ value = "systemctl suspend"
 text = "Log out"
 icon = "󰍃"
 keywords = ["logout", "exit", "salir"]
-value = "hyprctl dispatch exit"
+value = "hyprctl dispatch 'hl.dsp.exit()'"
 
 [[entries]]
 text = "Reboot"

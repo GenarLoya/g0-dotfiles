@@ -9,6 +9,9 @@ hl.config({
         -- Si una ventana pide atención (p. ej. el navegador al abrir un enlace),
         -- enfocarla y saltar a su workspace.
         focus_on_activate       = true,
+        -- Si el bloqueo (gpui-shell lock) muere, permitir que otro lo sustituya y lo
+        -- levante (recuperación desde otra TTY) en vez de quedarse bloqueado para siempre.
+        allow_session_lock_restore = true,
     },
 })
 

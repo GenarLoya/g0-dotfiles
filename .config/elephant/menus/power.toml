@@ -1,4 +1,4 @@
-# Power menu — opens with Mod+Shift+Esc (walker -m menus:power).
+# Power menu — se abre con el launcher de gpui-shell (gpui-shell launcher menus:power).
 # `action` runs with the `value` of the selected entry.
 name = "power"
 name_pretty = "Power"

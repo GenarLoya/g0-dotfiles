@@ -18,3 +18,11 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.2,
 })
+
+-- Velo del bloqueo (gpui-shell lock): su fundido lo anima gpui-shell; sin animación de
+-- capa ni blur (el blur taparía las ventanas de debajo).
+hl.layer_rule({
+    match = { namespace = "gpui-veil" },
+    name = "gpui-veil-no-anim",
+    no_anim = true,
+})

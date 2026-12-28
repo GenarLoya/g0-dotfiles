@@ -1,7 +1,7 @@
 -- Programs configuration
 -- Set programs that you use
 
-local terminal    = "ghostty"
+local terminal    = "kitty"
 local fileManager = "nautilus"
 local launcher    = "~/.local/bin/gpui-shell launcher"
 local clipboard   = "~/.local/bin/gpui-shell launcher clipboard"

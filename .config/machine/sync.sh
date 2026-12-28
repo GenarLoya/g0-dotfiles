@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Genera los archivos derivados de machine.env para apps que no pueden leerlo
-# directamente (por ahora: Ghostty). Se ejecuta solo al cargar Hyprland,
+# directamente (Ghostty y kitty). Se ejecuta solo al cargar Hyprland,
 # pero puedes correrlo a mano tras editar machine.env.
 set -euo pipefail
 
@@ -16,4 +16,11 @@ out="$HOME/.config/ghostty/machine.ghostty"
 {
     echo "# Generado por ~/.config/machine/sync.sh — no editar a mano."
     echo "font-size = $TERMINAL_FONT_SIZE"
+} > "$out"
+
+out="$HOME/.config/kitty/machine.conf"
+mkdir -p "${out%/*}"
+{
+    echo "# Generado por ~/.config/machine/sync.sh — no editar a mano."
+    echo "font_size $TERMINAL_FONT_SIZE"
 } > "$out"

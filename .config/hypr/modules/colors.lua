@@ -1,5 +1,5 @@
 -- Generado por gpui-shell theme (modo auto). No editar.
 return {
-    active_border = "#e671d9",
-    inactive_border = "#7d8699",
+    active_border = "#ff7361",
+    inactive_border = "#98807c",
 }

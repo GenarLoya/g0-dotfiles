@@ -1,10 +1,10 @@
 /* Generado por gpui-shell theme (modo auto). No editar. */
 @define-color window_bg_color  #121212;
 @define-color surface_color    #191919;
-@define-color accent_bg_color  #e671d9;
-@define-color border_color     alpha(#553651, 0.8);
-@define-color theme_fg_color   #e7ebf3;
-@define-color muted_fg_color   #6c727e;
-@define-color error_bg_color   #fa686a;
+@define-color accent_bg_color  #ff7361;
+@define-color border_color     alpha(#5e362f, 0.8);
+@define-color theme_fg_color   #f3e8e7;
+@define-color muted_fg_color   #7d6d6b;
+@define-color error_bg_color   #fa6962;
 @define-color error_fg_color   #121212;
 @define-color success_color    #62f6bf;

@@ -41,15 +41,14 @@ config-file = ?machine.ghostty
 # Window
 window-padding-x = 5
 window-padding-y = 10
-background-opacity = 1
+background-opacity = 0.8
 background-blur = true
 
-# Shaders (se aplican en orden): solo el cursor. bloom, glitch y scanlines desactivados
-# (scanlines obliga a redibujar cada fotograma y subía mucho la GPU).
-# custom-shader = shaders/lantern-cursor-linux.glsl
+# Shaders (se aplican en orden): cursor y scanlines. bloom y glitch desactivados.
+custom-shader = shaders/lantern-cursor-linux.glsl
 # custom-shader = shaders/bloom.glsl
 # custom-shader = shaders/glitch.glsl
-# custom-shader = shaders/scanlines.glsl
+custom-shader = shaders/scanlines.glsl
 
 # Colores según el fondo (los genera `gpui-shell theme` en modo auto;
 # en modo aura el archivo no existe y se usan los colores de arriba)

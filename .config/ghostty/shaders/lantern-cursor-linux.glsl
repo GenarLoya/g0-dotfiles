@@ -1,5 +1,6 @@
 // Lantern Cursor: a cursor shader for Ghostty (1.4 or later), for Linux.
 // Generated from lantern-cursor.glsl by make-linux.sh: to change the shader, edit that.
+// Local change: mayDraw() also bounds the pixels to draw while effects are running.
 // https://github.com/AlexArrufat/ghostty-lantern-cursor
 // Version 1.1.0. Changes: CHANGELOG.md in the repository.
 // SPDX-License-Identifier: MIT
@@ -481,9 +482,40 @@ vec3 drawEmber(vec3 c, vec2 p, uint seed, float age, vec2 at, vec2 pull, float e
 bool mayDraw(vec2 p) {
     if (iCursorVisible == 0) return false;
     bool focusing = FOCUS_FLASH && iTime - iTimeFocus < FOCUS_DURATION;
-    bool idle = (iTime - iTimeCursorChange >= LONGEST && !focusing) || iFocus == 0;
-    if (!idle) return true;
+    float since = iTime - iTimeCursorChange;
+    bool idle = (since >= LONGEST && !focusing) || iFocus == 0;
     vec4 cur = cursorRect(iCurrentCursor);
+    if (!idle) {
+        // Optimización: aun con efectos en marcha, solo los píxeles en la caja que
+        // pueden alcanzar (el camino del cursor, de la estela y de las brasas, más el
+        // alcance de la luz y del halo) hacen el resto; los demás salen aquí.
+        vec4 prev = cursorRect(iPreviousCursor);
+        vec2 cl = cellSize(cur);
+        vec2 head = cursorCenter(cur);
+        vec2 from = cursorCenter(prev);
+        vec2 hh = max(cur.zw, prev.zw) * 0.5;
+        // Inicio de la estela suave de una línea nueva (como en drawCursor).
+        vec2 d = head - from;
+        vec2 tail = from;
+        float lines = length(d) / cl.y;
+        if (NEWLINE_SMART && d.y > 0.0 && lines > 0.0 && lines < NEWLINE_TRAIL_LINES) {
+            tail = head - d * (NEWLINE_TRAIL_LINES / lines);
+            tail.x = max(tail.x, cur.z * 0.5);
+        }
+        vec2 lo = min(min(from, tail), head);
+        vec2 hi = max(max(from, tail), head);
+        // El derrape del deslizamiento y, para las brasas, su deriva y subida.
+        vec2 m = hh + abs(head - tail) * 0.1 + 2.0
+               + vec2((1.3 * EMBER_DRIFT + EMBER_REACH + 1.0) * cl.x, (EMBER_RISE + 1.5) * cl.y);
+        // Luz (linterna y halo): solo mientras está encendida, con la espera incluida.
+        if ((LANTERN || GLOW) && since < LIGHT_END + REDRAW_HOLD) {
+            float halo = GLOW ? GLOW_RADIUS * HALO_REACH * cl.x : 0.0;
+            vec2 lantern = LANTERN ? vec2(LANTERN_RANGE_X * cl.x, LANTERN_RANGE_X * cl.x) : vec2(0.0);
+            m = max(m, hh + max(vec2(halo), lantern) + 2.0);
+        }
+        if (focusing) m = max(m, hh + FOCUS_RADIUS * HALO_REACH * cl.x + 2.0);
+        return all(greaterThanEqual(p, lo - m)) && all(lessThanEqual(p, hi + m));
+    }
     if (EMBERS && EMBER_IDLE_CHANCE > 0.0 && iFocus != 0) {
         vec2 cl = cellSize(cur);
         vec2 o = p - cursorCenter(cur);

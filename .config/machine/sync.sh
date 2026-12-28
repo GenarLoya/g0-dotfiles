@@ -12,13 +12,14 @@ TERMINAL_FONT_SIZE=13
 # shellcheck disable=SC1090
 source "$env_file"
 
-out="$HOME/.config/ghostty/machine.ghostty"
+out="$HOME/.config/ghostty/.gen/machine.ghostty"
+mkdir -p "${out%/*}"
 {
     echo "# Generado por ~/.config/machine/sync.sh — no editar a mano."
     echo "font-size = $TERMINAL_FONT_SIZE"
 } > "$out"
 
-out="$HOME/.config/kitty/machine.conf"
+out="$HOME/.config/kitty/.gen/machine.conf"
 mkdir -p "${out%/*}"
 {
     echo "# Generado por ~/.config/machine/sync.sh — no editar a mano."

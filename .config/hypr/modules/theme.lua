@@ -1,11 +1,11 @@
 -- Appearance theme - CachyOS style
 -- Managed by dotfiles
 
--- Border colors: modules/colors.lua lo genera `gpui-shell theme` (Aura o
+-- Border colors: ~/.config/hypr/.gen/colors.lua lo genera `gpui-shell theme` (Aura o
 -- según el fondo). El borde activo es el mismo acento que el workspace activo de la barra.
 -- Si aún no existe, Aura.
 -- dofile (no require) para releerlo en cada recarga de la config.
-local ok, colors = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/modules/colors.lua")
+local ok, colors = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/.gen/colors.lua")
 if not ok or type(colors) ~= "table" then colors = {} end
 local active_border = colors.active_border or "#a277ff"
 local inactive_border = colors.inactive_border or "#798bb2"

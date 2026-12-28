@@ -1,5 +1,5 @@
 /* Tema principal de Walker (basado en resources/themes/default/style.css de Walker).
-   Paleta Aura (daltonmenezes/aura-theme) por defecto. Si existe colors.css (lo genera
+   Paleta Aura (daltonmenezes/aura-theme) por defecto. Si existe .gen/colors.css (lo genera
    `gpui-shell theme` en modo "según el fondo", no versionado) sus valores
    reemplazan a estos. */
 
@@ -13,7 +13,7 @@
 @define-color error_fg_color  #15141b;
 @define-color success_color   #61ffca;
 
-@import url("colors.css");
+@import url(".gen/colors.css");
 
 * {
   all: unset;

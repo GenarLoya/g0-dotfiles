@@ -36,7 +36,7 @@ font-family = JetBrainsMono Nerd Font Mono
 font-size = 13
 
 # Override por máquina (generado desde ~/.config/machine/machine.env)
-config-file = ?machine.ghostty
+config-file = ?.gen/machine.ghostty
 
 # Window
 window-padding-x = 5
@@ -52,7 +52,7 @@ custom-shader = shaders/scanlines.glsl
 
 # Colores según el fondo (los genera `gpui-shell theme` en modo auto;
 # en modo aura el archivo no existe y se usan los colores de arriba)
-config-file = ?colors.ghostty
+config-file = ?.gen/colors.ghostty
 
 # Sin barra de progreso arriba (la que muestran programas como Claude Code con OSC 9;4)
 progress-style = false

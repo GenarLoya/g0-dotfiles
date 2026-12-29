@@ -13,4 +13,4 @@ fish_add_path -g $HOME/.local/bin
 fish_add_path /home/genarold/.opencode/bin
 
 # fnm (keep last so its node takes precedence)
-fnm env --use-on-cd --shell fish | source
+type -q fnm; and fnm env --use-on-cd --shell fish | source

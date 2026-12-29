@@ -4,8 +4,9 @@
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,
-        disable_hyprland_logo   = false,
+        force_default_wallpaper = 0,      -- sin el fondo ni el logo de Hyprland: negro
+        background_color        = 0x000000, -- mientras arranca (luego, el splash y awww)
+        disable_hyprland_logo   = true,
         -- Si una ventana pide atención (p. ej. el navegador al abrir un enlace),
         -- enfocarla y saltar a su workspace.
         focus_on_activate       = true,

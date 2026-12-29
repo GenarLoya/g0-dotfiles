@@ -26,3 +26,10 @@ hl.layer_rule({
     name = "gpui-veil-no-anim",
     no_anim = true,
 })
+
+-- Pantalla de carga (gpui-shell splash): igual, sin animación de capa.
+hl.layer_rule({
+    match = { namespace = "gpui-splash" },
+    name = "gpui-splash-no-anim",
+    no_anim = true,
+})

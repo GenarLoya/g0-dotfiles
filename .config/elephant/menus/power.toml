@@ -7,7 +7,7 @@ action = "%VALUE%"
 fixed_order = true   # keep this order; the safe option (Suspend) is selected first
 
 [[entries]]
-text = "Block"
+text = "Lock"
 icon = "󰌾"
 keywords = ["lock", "block", "bloquear"]
 value = "~/.local/bin/g0-shell lock"

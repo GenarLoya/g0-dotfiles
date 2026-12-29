@@ -5,14 +5,14 @@ icon = "󰒓"
 action = "%VALUE%"
 
 [[entries]]
-text = "Restart Bar"
+text = "Restart shell"
 icon = "󰑐"
 keywords = ["bar", "barra", "g0-shell", "restart", "reiniciar"]
 value = "~/.local/bin/g0-shell restart"
 
 [[entries]]
 text = "Theme: from wallpaper"
-subtext = "Bar, Hyprland, Walker and Ghostty colors from the wallpaper"
+subtext = "Shell, Hyprland, kitty and Zed colors from the wallpaper"
 icon = "󰸌"
 keywords = ["theme", "tema", "colors", "colores", "wallpaper", "auto"]
 value = "~/.local/bin/g0-shell theme set auto"

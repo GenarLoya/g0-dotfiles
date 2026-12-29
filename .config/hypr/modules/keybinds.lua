@@ -32,10 +32,10 @@ hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd(programs.powermenu))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("~/.local/bin/g0-shell panel wifi"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.local/bin/g0-shell panel bluetooth"))
 
--- Fondos de pantalla: selector de g0-shell (~/.config/g0-shell/src/walls.rs)
+-- Fondos de pantalla: selector de g0-shell (repo g0-shell, src/walls.rs)
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.local/bin/g0-shell walls"))
 
--- Captura con editor: zona, pantalla o ventana (~/.config/g0-shell/src/screenshot.rs)
+-- Captura con editor: zona, pantalla o ventana (repo g0-shell, src/screenshot.rs)
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.local/bin/g0-shell screenshot"))
 
 -- Pseudo mode

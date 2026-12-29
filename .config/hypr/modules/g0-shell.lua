@@ -1,5 +1,5 @@
 -- g0-shell - layer rules
--- Blur detrás de la barra GPUI (~/.config/g0-shell). El fondo es semitransparente;
+-- Blur detrás de la barra GPUI (repo g0-shell). El fondo es semitransparente;
 -- ignore_alpha evita difuminar las zonas vacías.
 
 hl.layer_rule({

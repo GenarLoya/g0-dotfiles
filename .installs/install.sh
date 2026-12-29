@@ -110,7 +110,7 @@ for f in .config/machine/machine.env .config/ghostty/machine.ghostty \
          .config/theme/mode \
          .config/walker/themes/dynamic/colors.css .config/hypr/modules/colors.lua \
          .config/ghostty/colors.ghostty .config/zed/themes/dynamic.json \
-         .config/g0-shell/colors.json; do
+         .config/g0-shell/.gen/colors.json; do
     grep -qxF "$f" "$EXCLUDE" 2>/dev/null || echo "$f" >> "$EXCLUDE"
 done
 
@@ -150,13 +150,10 @@ fi
 # Scripts usados por la barra, Walker y los atajos.
 chmod +x "$HOME"/.config/scripts/*.sh "$HOME"/.config/scripts/*.py 2>/dev/null || true
 
-# Barra superior: g0-shell (Rust + GPUI, ~/.config/g0-shell) -> ~/.local/bin/g0-shell.
-# La primera compilación tarda varios minutos (GPUI es grande); las siguientes, segundos.
-if [ -f "$HOME/.config/g0-shell/Cargo.toml" ]; then
-    echo "🦀 Compilando g0-shell (la barra)..."
-    cargo --version >/dev/null 2>&1 || rustup default stable
-    cargo install --path "$HOME/.config/g0-shell" --locked --root "$HOME/.local"
-fi
+# La shell vive en su propio repo -> ~/.local/bin/g0-shell. La primera compilación tarda.
+echo "🦀 Compilando g0-shell..."
+cargo --version >/dev/null 2>&1 || rustup default stable
+cargo install --git https://github.com/GenarLoya/g0-shell --locked --root "$HOME/.local"
 
 # Colores de la barra/Hyprland/Walker/Ghostty/Zed (generados, no versionados). Arranca en Aura;
 # "Theme: from wallpaper" en Walker los calcula según el fondo.
@@ -205,7 +202,7 @@ echo ""
 echo "Notas:"
 echo "  - g0-shell (la barra y las notificaciones), Elephant y Walker arrancan solos desde ~/.config/hypr/modules/autostart.lua"
 echo "  - Reiniciar la barra: ~/.config/scripts/restart-bar.sh · tras cambiar su código:"
-echo "      cargo install --path ~/.config/g0-shell --locked --root ~/.local"
+echo "      g0-shell update"
 echo "  - Ajusta ~/.config/machine/machine.env (teclado, fuente) y haz: hyprctl reload"
 echo "  - Atajos: Mod+Space launcher · Mod+V clipboard · Mod+Shift+Esc power"
 echo "            Mod+Shift+N WiFi · Mod+Shift+B Bluetooth · Mod+Shift+S captura"

@@ -30,15 +30,6 @@ hl.window_rule({
     float = true,
 })
 
--- Satty (anotador de capturas): flotante, centrado y al 70% de la pantalla
-hl.window_rule({
-    name   = "satty-float-center",
-    match  = { class = "com.gabm.satty" },
-    float  = true,
-    center = true,
-    size   = { "monitor_w * 0.7", "monitor_h * 0.7" },
-})
-
 -- Picture-in-Picture window
 hl.window_rule({
     name        = "pip-window",
@@ -51,15 +42,6 @@ hl.window_rule({
     no_blur     = true,
     rounding    = 10,
     opacity     = "1.0 override 1.0 override",
-})
-
--- Satty (editor de capturas): flotante y centrado
-hl.window_rule({
-    name   = "satty-float",
-    match  = { class = "com.gabm.satty" },
-    float   = true,
-    center  = true,
-    opacity = "1.0 override 1.0 override",  -- sin transparencia para ver la captura tal cual
 })
 
 -- Impala (WiFi, TUI de iwd) abierto desde Waybar: flotante y centrado

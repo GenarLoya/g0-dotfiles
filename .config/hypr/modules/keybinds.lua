@@ -35,8 +35,8 @@ hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.local/bin/gpui-shell pane
 -- Fondos de pantalla: selector de gpui-shell (~/.config/gpui-shell/src/walls.rs)
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.local/bin/gpui-shell walls"))
 
--- Captura de una zona de la pantalla -> Satty (anotar, copiar, guardar)
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/scripts/screenshot-region.sh"))
+-- Captura con editor: zona, pantalla o ventana (~/.config/gpui-shell/src/screenshot.rs)
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.local/bin/gpui-shell screenshot"))
 
 -- Pseudo mode
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())

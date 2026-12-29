@@ -33,3 +33,11 @@ hl.layer_rule({
     name = "gpui-splash-no-anim",
     no_anim = true,
 })
+
+-- Editor de capturas (gpui-shell screenshot): muestra la pantalla congelada; un fundido de
+-- capa la haría parpadear.
+hl.layer_rule({
+    match = { namespace = "gpui-screenshot" },
+    name = "gpui-screenshot-no-anim",
+    no_anim = true,
+})

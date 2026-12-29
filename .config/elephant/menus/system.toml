@@ -8,7 +8,7 @@ action = "%VALUE%"
 text = "Restart Bar"
 icon = "󰑐"
 keywords = ["bar", "barra", "gpui-shell", "restart", "reiniciar"]
-value = "~/.config/scripts/restart-bar.sh"
+value = "~/.local/bin/gpui-shell restart"
 
 [[entries]]
 text = "Theme: from wallpaper"

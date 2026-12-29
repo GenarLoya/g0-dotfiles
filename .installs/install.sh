@@ -6,7 +6,7 @@
 
 set -e
 
-DOTFILES_URL="https://github.com/GenarLoya/g0Dots-bare.git"
+DOTFILES_URL="https://github.com/GenarLoya/g0-dotfiles.git"
 DOTFILES="$HOME/.g0-dotfiles"
 LOCAL_BIN="$HOME/.local/bin"
 INSTALLS="$HOME/.installs"

@@ -5,26 +5,26 @@ My Hyprland dotfiles
 ## Quick Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/GenarLoya/g0Dots-bare/refs/heads/master/.installs/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/GenarLoya/g0-dotfiles/refs/heads/master/.installs/install.sh | bash
 ```
 
 ## Manual Install
 
 1. Clone the repo:
 ```bash
-git clone --bare https://github.com/GenarLoya/g0Dots-bare.git ~/.dotfiles
+git clone --bare https://github.com/GenarLoya/g0-dotfiles.git ~/.g0-dotfiles
 ```
 
 2. Setup the dot command:
 ```bash
-echo 'git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" "$@"' > ~/.local/bin/dot
+echo 'git --git-dir="$HOME/.g0-dotfiles" --work-tree="$HOME" "$@"' > ~/.local/bin/dot
 chmod +x ~/.local/bin/dot
 ```
 
 3. Checkout the files:
 ```bash
-git --git-dir=$HOME/.dotfiles --work-tree=$HOME checkout
-git --git-dir=$HOME/.dotfiles config --local status.showUntrackedFiles no
+git --git-dir=$HOME/.g0-dotfiles --work-tree=$HOME checkout
+git --git-dir=$HOME/.g0-dotfiles config --local status.showUntrackedFiles no
 ```
 
 ## Usage

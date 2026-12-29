@@ -155,7 +155,7 @@
   "theme": {
     "mode": "dark",
     "light": "Gruvbox Dark",
-    "dark": "Dynamic", // ~/.config/zed/themes/dynamic.json, lo genera `gpui-shell theme`
+    "dark": "Dynamic", // ~/.config/zed/themes/dynamic.json, lo genera `g0-shell theme`
   },
   "theme_overrides": {
     "Ayu Mirage": {

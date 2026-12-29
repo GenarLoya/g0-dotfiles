@@ -1,7 +1,7 @@
 -- Appearance theme - CachyOS style
 -- Managed by dotfiles
 
--- Border colors: ~/.config/hypr/.gen/colors.lua lo genera `gpui-shell theme` (Aura o
+-- Border colors: ~/.config/hypr/.gen/colors.lua lo genera `g0-shell theme` (Aura o
 -- según el fondo). El borde activo es el mismo acento que el workspace activo de la barra.
 -- Si aún no existe, Aura.
 -- dofile (no require) para releerlo en cada recarga de la config.

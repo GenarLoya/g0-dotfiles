@@ -7,19 +7,19 @@ action = "%VALUE%"
 [[entries]]
 text = "Restart Bar"
 icon = "󰑐"
-keywords = ["bar", "barra", "gpui-shell", "restart", "reiniciar"]
-value = "~/.local/bin/gpui-shell restart"
+keywords = ["bar", "barra", "g0-shell", "restart", "reiniciar"]
+value = "~/.local/bin/g0-shell restart"
 
 [[entries]]
 text = "Theme: from wallpaper"
 subtext = "Bar, Hyprland, Walker and Ghostty colors from the wallpaper"
 icon = "󰸌"
 keywords = ["theme", "tema", "colors", "colores", "wallpaper", "auto"]
-value = "~/.local/bin/gpui-shell theme set auto"
+value = "~/.local/bin/g0-shell theme set auto"
 
 [[entries]]
 text = "Theme: Aura"
 subtext = "Fixed Aura palette"
 icon = "󰏘"
 keywords = ["theme", "tema", "colors", "colores", "aura"]
-value = "~/.local/bin/gpui-shell theme set aura"
+value = "~/.local/bin/g0-shell theme set aura"

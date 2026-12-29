@@ -7,7 +7,7 @@
 set -e
 
 DOTFILES_URL="https://github.com/GenarLoya/g0Dots-bare.git"
-DOTFILES="$HOME/.dotfiles"
+DOTFILES="$HOME/.g0-dotfiles"
 LOCAL_BIN="$HOME/.local/bin"
 INSTALLS="$HOME/.installs"
 
@@ -110,7 +110,7 @@ for f in .config/machine/machine.env .config/ghostty/machine.ghostty \
          .config/theme/mode \
          .config/walker/themes/dynamic/colors.css .config/hypr/modules/colors.lua \
          .config/ghostty/colors.ghostty .config/zed/themes/dynamic.json \
-         .config/gpui-shell/colors.json; do
+         .config/g0-shell/colors.json; do
     grep -qxF "$f" "$EXCLUDE" 2>/dev/null || echo "$f" >> "$EXCLUDE"
 done
 
@@ -124,7 +124,7 @@ mkdir -p "$LOCAL_BIN"
 
 cat > "$LOCAL_BIN/dot" << 'DOTEOF'
 #!/bin/bash
-git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" "$@"
+git --git-dir="$HOME/.g0-dotfiles" --work-tree="$HOME" "$@"
 DOTEOF
 
 chmod +x "$LOCAL_BIN/dot"
@@ -150,12 +150,12 @@ fi
 # Scripts usados por la barra, Walker y los atajos.
 chmod +x "$HOME"/.config/scripts/*.sh "$HOME"/.config/scripts/*.py 2>/dev/null || true
 
-# Barra superior: gpui-shell (Rust + GPUI, ~/.config/gpui-shell) -> ~/.local/bin/gpui-shell.
+# Barra superior: g0-shell (Rust + GPUI, ~/.config/g0-shell) -> ~/.local/bin/g0-shell.
 # La primera compilación tarda varios minutos (GPUI es grande); las siguientes, segundos.
-if [ -f "$HOME/.config/gpui-shell/Cargo.toml" ]; then
-    echo "🦀 Compilando gpui-shell (la barra)..."
+if [ -f "$HOME/.config/g0-shell/Cargo.toml" ]; then
+    echo "🦀 Compilando g0-shell (la barra)..."
     cargo --version >/dev/null 2>&1 || rustup default stable
-    cargo install --path "$HOME/.config/gpui-shell" --locked --root "$HOME/.local"
+    cargo install --path "$HOME/.config/g0-shell" --locked --root "$HOME/.local"
 fi
 
 # Colores de la barra/Hyprland/Walker/Ghostty/Zed (generados, no versionados). Arranca en Aura;
@@ -166,11 +166,11 @@ python3 "$HOME/.config/scripts/theme.py" apply >/dev/null 2>&1 || true
 # Bluetooth.
 sudo systemctl enable --now bluetooth.service 2>/dev/null || true
 
-# Red: iwd gestiona el WiFi (panel de control de gpui-shell / impala).
+# Red: iwd gestiona el WiFi (panel de control de g0-shell / impala).
 sudo systemctl enable --now iwd.service 2>/dev/null || true
 
 # Polkit: permite al grupo wheel subir/bajar interfaces de systemd-networkd sin
-# contraseña (interruptor de Ethernet del panel de control de gpui-shell).
+# contraseña (interruptor de Ethernet del panel de control de g0-shell).
 POLKIT_RULE="$HOME/.config/scripts/50-networkd-wheel.rules"
 if [ -f "$POLKIT_RULE" ] && ! sudo cmp -s "$POLKIT_RULE" /etc/polkit-1/rules.d/50-networkd-wheel.rules; then
     echo "🔐 Instalando regla de polkit para networkctl up/down..."
@@ -203,9 +203,9 @@ echo "  ✅ Instalación completa!"
 echo "=========================================="
 echo ""
 echo "Notas:"
-echo "  - gpui-shell (la barra y las notificaciones), Elephant y Walker arrancan solos desde ~/.config/hypr/modules/autostart.lua"
+echo "  - g0-shell (la barra y las notificaciones), Elephant y Walker arrancan solos desde ~/.config/hypr/modules/autostart.lua"
 echo "  - Reiniciar la barra: ~/.config/scripts/restart-bar.sh · tras cambiar su código:"
-echo "      cargo install --path ~/.config/gpui-shell --locked --root ~/.local"
+echo "      cargo install --path ~/.config/g0-shell --locked --root ~/.local"
 echo "  - Ajusta ~/.config/machine/machine.env (teclado, fuente) y haz: hyprctl reload"
 echo "  - Atajos: Mod+Space launcher · Mod+V clipboard · Mod+Shift+Esc power"
 echo "            Mod+Shift+N WiFi · Mod+Shift+B Bluetooth · Mod+Shift+S captura"

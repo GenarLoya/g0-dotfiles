@@ -1,5 +1,5 @@
 -- Al iniciar sesión: las ventanas aparecen desvaneciéndose, sin el popin.
--- (El fundido de las ventanas al bloquear y desbloquear lo hace ahora gpui-shell con
+-- (El fundido de las ventanas al bloquear y desbloquear lo hace ahora g0-shell con
 -- un velo del fondo de pantalla, igual en Hyprland y niri: src/lock.rs.)
 
 local START_MS = 6000

@@ -42,6 +42,6 @@ dot log           # Ver historial
    ```
 
 ## Notas
-- El repo está en `~/.dotfiles` (bare)
+- El repo está en `~/.g0-dotfiles` (bare)
 - Los archivos reales están en `~`
 - El archivo `.pi/` está ignorado (no se sube al repo)

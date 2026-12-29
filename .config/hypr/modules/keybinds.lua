@@ -22,21 +22,21 @@ hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(programs.launcher))
 -- Historial del clipboard (proveedor clipboard de Elephant)
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(programs.clipboard))
 
--- Bloquear la sesión (gpui-shell lock: ext-session-lock + PAM)
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.local/bin/gpui-shell lock"))
+-- Bloquear la sesión (g0-shell lock: ext-session-lock + PAM)
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.local/bin/g0-shell lock"))
 
 -- Power menu (~/.config/elephant/menus/power.toml)
 hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd(programs.powermenu))
 
--- WiFi (iwd) y Bluetooth (BlueZ): vistas del panel de control de gpui-shell
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("~/.local/bin/gpui-shell panel wifi"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.local/bin/gpui-shell panel bluetooth"))
+-- WiFi (iwd) y Bluetooth (BlueZ): vistas del panel de control de g0-shell
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("~/.local/bin/g0-shell panel wifi"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.local/bin/g0-shell panel bluetooth"))
 
--- Fondos de pantalla: selector de gpui-shell (~/.config/gpui-shell/src/walls.rs)
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.local/bin/gpui-shell walls"))
+-- Fondos de pantalla: selector de g0-shell (~/.config/g0-shell/src/walls.rs)
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.local/bin/g0-shell walls"))
 
--- Captura con editor: zona, pantalla o ventana (~/.config/gpui-shell/src/screenshot.rs)
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.local/bin/gpui-shell screenshot"))
+-- Captura con editor: zona, pantalla o ventana (~/.config/g0-shell/src/screenshot.rs)
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.local/bin/g0-shell screenshot"))
 
 -- Pseudo mode
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())

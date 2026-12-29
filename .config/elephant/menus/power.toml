@@ -1,4 +1,4 @@
-# Power menu — se abre con el launcher de gpui-shell (gpui-shell launcher menus:power).
+# Power menu — se abre con el launcher de g0-shell (g0-shell launcher menus:power).
 # `action` runs with the `value` of the selected entry.
 name = "power"
 name_pretty = "Power"
@@ -10,7 +10,7 @@ fixed_order = true   # keep this order; the safe option (Suspend) is selected fi
 text = "Block"
 icon = "󰌾"
 keywords = ["lock", "block", "bloquear"]
-value = "~/.local/bin/gpui-shell lock"
+value = "~/.local/bin/g0-shell lock"
 
 [[entries]]
 text = "Suspend"

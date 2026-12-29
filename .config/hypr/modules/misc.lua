@@ -5,7 +5,7 @@
 hl.config({
     misc = {
         force_default_wallpaper = 0,      -- sin el fondo ni el logo de Hyprland: negro
-        background_color        = 0x000000, -- mientras arranca (luego, el splash y awww)
+        background_color        = 0x000000, -- mientras arranca (luego, el splash y el fondo de gpui-shell)
         disable_hyprland_logo   = true,
         -- Si una ventana pide atención (p. ej. el navegador al abrir un enlace),
         -- enfocarla y saltar a su workspace.
